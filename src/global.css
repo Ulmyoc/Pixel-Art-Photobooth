@@ -1,3 +1,72 @@
-body {
-  background-color: rgb(24, 10, 99);
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: rgb(1, 1, 29);
+}
+
+.landing-page-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  flex-direction: column;
+  gap: 32px;
+}
+
+header {
+  background-color: rgb(0,0,0);
+  height: 60px;
+  width: 700px;
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 48px;
+  color: #fbbf24;
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.7);
+  text-align: center;
+  line-height: 60px;
+
+  box-shadow: 
+    -8px 0 0 0 rgb(0,0,0), 
+     8px 0 0 0 rgb(0,0,0), 
+     0 -8px 0 0 rgb(0,0,0), 
+     0  8px 0 0 rgb(0,0,0);
+}
+
+.photo-booth {
+  background-image: url(assets/Photobooth.png);
+  width: 512px;
+  height: 576px;
+  background-size: 4608px 576px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: pointer;
+}
+
+@keyframes idleLights {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -1024px 0;
+  }
+}
+
+.idle-mode {
+  animation: idleLights 1s steps(2) infinite;
+}
+
+@keyframes openBooth {
+  from {
+    background-position: -1024px 0;
+  }
+  to {
+    background-position: -4096px 0;
+  }
+}
+
+.opening-curtain{
+  animation: openBooth 1.2s steps(6) forwards;
 }
