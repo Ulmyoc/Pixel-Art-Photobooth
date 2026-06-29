@@ -70,3 +70,78 @@ header {
 .opening-curtain{
   animation: openBooth 1.2s steps(6) forwards;
 }
+
+.inside-booth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+}
+
+.interior-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background-image: url(assets/Photobooth-Interior.png);
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  z-index: 2;
+
+  animation: blinkRecLight 1s steps(2) infinite;
+}
+
+@keyframes blinkRecLight {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+
+.camera-screen-wrapper {  
+  position: relative;
+  width: 90vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.camera-feed {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  transform: scaleX(-1);
+  z-index: 1;
+}
+
+.back-button {
+  background-image: url(assets/BackButton.png);
+  background-size: cover;
+  width: 168px;
+  height: 128px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: pointer;
+  position: absolute;
+  top: 32px;
+  left: 32px;
+  transition: transform 0.2s;
+  z-index: 2;
+}
+
+.back-button:active {
+  transform: scale(0.95); 
+}
