@@ -80,6 +80,7 @@ header {
   align-items: center;
   width: 100vw;
   height: 100vh;
+  position: relative;
 }
 
 .interior-overlay {
@@ -98,19 +99,21 @@ header {
   z-index: 2;
 
   animation: blinkRecLight 1s steps(2) infinite;
+  pointer-events: none;
 }
 
 @keyframes blinkRecLight {
   from {
     background-position: 0% 0;
   }
+
   to {
     background-position: 200% 0;
   }
 }
 
 
-.camera-screen-wrapper {  
+.camera-screen-wrapper {
   position: relative;
   width: 90vw;
   height: 100vh;
@@ -132,24 +135,18 @@ header {
 
 .controls-container {
   position: absolute;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  margin-left: 48px; 
-  z-index: 10; 
-  top: 25%;
+  z-index: 10;
+  top: 10%;
   right: 5%;
-  transform: translateY(-50%);
-  gap: 20px;
 }
 
 .buttons {
   cursor: pointer;
-  width: 190px; 
+  width: 10vw;
   height: auto;
   image-rendering: pixelated;
   display: block;
+  margin-bottom: 10px;
 }
 
 .buttons:active {
@@ -162,11 +159,11 @@ header {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  z-index: 10; 
-  top: 60%;
+  z-index: 10;
+  top: 65%;
   right: 7%;
   transform: translateY(-50%) rotate(5deg);
-  width: 120px; 
+  width: 8vw;
   height: auto;
   image-rendering: pixelated;
   transition: transform 0.2s ease-in-out, filter 0.2s ease;
