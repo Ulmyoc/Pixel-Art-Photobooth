@@ -1,12 +1,17 @@
 import { useState, useRef, useEffect } from 'react';
+import takePhotoButton from './assets/Take-Photo-Button.png'
+import leaveButton from './assets/Leave-Button.png'
+import modeButton from './assets/Mode-Button.png'
+import photoStrip from './assets/Photo-Strip.png'
 import './global.css'
 
 function App() {
   const [isOpening, setIsOpening] = useState(false);
   const [isInside, setIsInside] = useState(false);
 
-  const setFalse = () => {
+  const leaveBooth = () => {
     setIsOpening(false);
+    setIsInside(false);
   };
 
 
@@ -41,10 +46,6 @@ function App() {
   if(isInside) {
     return (
       <div className="inside-booth-container">
-        <div className="back-button" onClick={() => {
-          setIsInside(false);
-          setIsOpening(false);
-        }}></div>
         <div className="camera-screen-wrapper">
           <video 
             ref={videoRef} 
@@ -55,6 +56,13 @@ function App() {
           />
           <div className="interior-overlay"></div>
         </div>
+
+        <div className="controls-container">
+          <img src={takePhotoButton} alt="Take Photo" className="buttons"/>
+          <img src={modeButton} alt="Mode" className="buttons"/>
+          <img src={leaveButton} alt="Leave" className="buttons" onClick={leaveBooth} />
+        </div>
+        <img src={photoStrip} className="photo-strip"/>
       </div>
     );
   }
@@ -62,7 +70,7 @@ function App() {
   //For outside the photobooth
   return (
     <div className="landing-page-container">
-      <header onClick={setFalse}>Kay's Birthday PhotoBooth!</header>
+      <header>Kay's Birthday PhotoBooth!</header>
       <div className={`photo-booth ${isOpening ? `opening-curtain` : `idle-mode`}`}
         onClick={handleCoinInsert}
         onAnimationEnd={handleAnimationFinish}
