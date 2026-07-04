@@ -153,23 +153,132 @@ header {
   transform: translateY(2px);
 }
 
-.photo-strip {
+.photo-strip-preview {
   position: absolute;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
   z-index: 10;
   top: 65%;
   right: 7%;
   transform: translateY(-50%) rotate(5deg);
   width: 8vw;
-  height: auto;
+
+  aspect-ratio: 24/72;
   image-rendering: pixelated;
   transition: transform 0.2s ease-in-out, filter 0.2s ease;
   cursor: pointer;
 }
 
-.photo-strip:hover {
+.photo-strip-preview:hover {
   transform: translateY(-50%) scale(1.02) rotate(5deg);
+}
+
+.strip-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  z-index: 1;
+}
+
+.photo-slots-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+
+  padding: 4% 6%;
+  gap: 2%
+}
+
+.photo-slot {
+  width: 100%;
+  flex: 1;
+  background-color: transparent;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.photo-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.countdown-overlay {
+  position: absolute;
+  top: 90%;
+  left: 32%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 15vw;
+  color: white;
+  text-shadow:
+    -4px -4px 0 #000,
+    4px -4px 0 #000,
+    -4px 4px 0 #000,
+    4px 4px 0 #000;
+
+  pointer-events: none;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+
+  background: rgba(0, 0, 0, 0.8);
+
+  z-index: 100;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+}
+
+.enlarged-strip {
+  position: relative;
+  height: 85vh;
+  aspect-ratio: 24 / 72;
+  cursor: default;
+}
+
+.download-btn-on {
+  position: relative;
+  top: 35vh;
+  width: 102px;
+  height: 102px;
+  image-rendering: pixelated;
+  cursor: pointer;
+  transition: transform 0.1s ease-in-out, filter 0.1s;
+}
+
+.download-btn-off {
+  position: relative;
+  top: 35vh;
+  width: 102px;
+  height: 102px;
+  image-rendering: pixelated;
+}
+
+.download-btn-on:hover {
+  transform: scale(1.1);
+  filter: brightness(1.1);
+}
+
+.download-btn-on:active {
+  transform: scale(0.95);
 }
