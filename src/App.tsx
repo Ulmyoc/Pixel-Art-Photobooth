@@ -1,10 +1,24 @@
 import { useState, useRef, useEffect } from 'react';
+import arrow from './assets/Arrows.png'
+import './global.css'
 import takePhotoButton from './assets/Take-Photo-Button.png'
 import leaveButton from './assets/Leave-Button.png'
 import modeButton from './assets/Mode-Button.png'
-import downloadButton from'./assets/Download-Button.png'
-import photoStrip from './assets/Photo-Strip.png'
-import './global.css'
+import downloadButton from './assets/Download-Button.png'
+import tayNKay from './assets/tay-n-kay.png'
+import card from './assets/card.png'
+import photoStrip1 from './assets/Photo-Strip1.png';
+import photoStrip2 from './assets/Photo-Strip2.png';
+import photoStrip3 from './assets/Photo-Strip3.png';
+import photoStrip4 from './assets/Photo-Strip4.png';
+import photoStrip5 from './assets/Photo-Strip5.png';
+import photoStrip6 from './assets/Photo-Strip6.png';
+import photoStrip7 from './assets/Photo-Strip7.png';
+import photoStrip8 from './assets/Photo-Strip8.png';
+const allStrips = [
+  photoStrip1, photoStrip2, photoStrip3, photoStrip4, 
+  photoStrip5, photoStrip6, photoStrip7, photoStrip8
+];
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -15,11 +29,20 @@ function App() {
   const [isPreviewing, setIsPreviewing] = useState(false);
   const [countDown, setCountDown] = useState<number | null>(null);
   const [isCapturing, setIsCapturing] = useState(false);
+  const [stripIndex, setStripIndex] = useState(0);
+  const [isPixelMode, setIsPixelMode] = useState(false);
+  const [isDrawing, setIsDrawing] = useState(false);
+  const [drawColor, setDrawColor] = useState('#000000');
+  const [inEnvelope, setInEnvelope] = useState(false);
+  const [isEnvelopeOpened, setIsEnvelopeOpened] = useState(false);
 
   const leaveBooth = () => {
     setIsOpening(false);
     setIsInside(false);
     setPhotoGallery([null, null, null, null]);
+    setStripIndex(0);
+    setIsPixelMode(false);
+    setIsEnvelopeOpened(false);
   };
 
   const handleCoinInsert = () => {
@@ -32,10 +55,96 @@ function App() {
     }
   };
 
+  const handleEnvelopeClick = () => {
+    setIsEnvelopeOpened(true);
+
+    setTimeout(() => {
+      setInEnvelope(true);
+    }, 300); 
+  };
+
+  const drawingCanvasRef = useRef<HTMLCanvasElement>(null);
+  const pixelSize = 20;
+
+  const drawPixel = (e: React.MouseEvent<HTMLCanvasElement>, overrideDrawingState = false) => {
+    if (!isDrawing && !overrideDrawingState) return;
+
+    const canvas = drawingCanvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const x = e.nativeEvent.offsetX;
+    const y = e.nativeEvent.offsetY;
+
+    const snappedX = Math.floor(x / pixelSize) * pixelSize;
+    const snappedY = Math.floor(y / pixelSize) * pixelSize;
+
+    if (
+      snappedX < 0 || 
+      snappedX + pixelSize > canvas.width || 
+      snappedY < 0 || 
+      snappedY + pixelSize > canvas.height
+    ) {
+      return; 
+    }
+
+    ctx.fillStyle = drawColor;
+    ctx.fillRect(snappedX, snappedY, pixelSize, pixelSize);
+  };
+
+  useEffect(() => {
+    if (isPixelMode && drawingCanvasRef.current) {
+      const cvs = drawingCanvasRef.current;
+      const ctx = cvs.getContext('2d');
+      
+      cvs.width = cvs.offsetWidth;
+      cvs.height = cvs.offsetHeight;
+
+      if (ctx) {
+        ctx.fillStyle = '#6b6a6a';
+        ctx.fillRect(0, 0, cvs.width, cvs.height);
+      }
+    }
+  }, [isPixelMode]);
+
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const takePhoto = () => {
+    if (isPixelMode && drawingCanvasRef.current) {
+      const rawCanvas = drawingCanvasRef.current;
+
+      const tempCanvas = document.createElement('canvas');
+      const tempCtx = tempCanvas.getContext('2d');
+      if (!tempCtx) return;
+
+      tempCanvas.width = 640;
+      tempCanvas.height = 480;
+
+      tempCtx.fillStyle = '#6b6a6a';
+      tempCtx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
+
+      const scale = Math.min(tempCanvas.width / rawCanvas.width, tempCanvas.height / rawCanvas.height);
+      const drawW = rawCanvas.width * scale;
+      const drawH = rawCanvas.height * scale;
+      
+      const drawX = (tempCanvas.width - drawW) / 2;
+      const drawY = (tempCanvas.height - drawH) / 2;
+
+      tempCtx.drawImage(rawCanvas, drawX, drawY, drawW, drawH);
+
+      const photoData = tempCanvas.toDataURL('image/png');
+      
+      setPhotoGallery(prev => {
+        const nextGallery = [...prev];
+        const firstEmptyIndex = nextGallery.indexOf(null);
+        if (firstEmptyIndex !== -1) nextGallery[firstEmptyIndex] = photoData;
+        return nextGallery;
+      });
+      return; 
+    }
+
     const video = videoRef.current;
     const canvas = canvasRef.current;
 
@@ -96,7 +205,7 @@ function App() {
     canvas.height = stripHeight;
 
     const frameImg = new Image();
-    frameImg.src = photoStrip;
+    frameImg.src = allStrips[stripIndex];
     await new Promise((resolve) => { frameImg.onload = resolve; });
 
     ctx.imageSmoothingEnabled = false;
@@ -165,12 +274,26 @@ function App() {
       <div className="inside-booth-container">
         <div className="camera-screen-wrapper">
           <video 
-            ref={videoRef} 
-            autoPlay 
-            playsInline 
-            muted 
-            className="camera-feed"
-          />
+          ref={videoRef} 
+          autoPlay 
+          playsInline 
+          muted 
+          className="camera-feed"
+          style={{ display: isPixelMode ? 'none' : 'block' }}
+        />
+          <canvas
+            ref={drawingCanvasRef}
+            className="drawing-board"
+            style={{ display: isPixelMode ? 'block' : 'none' }}
+
+            onMouseDown={(e) => {
+              setIsDrawing(true);
+              drawPixel(e, true);
+            }}
+            onMouseUp={() => setIsDrawing(false)}
+            onMouseLeave={() => setIsDrawing(false)}
+            onMouseMove={(e) => drawPixel(e)}
+          /> 
           <div className="interior-overlay"></div>
           {countDown !== null && (
             <div className="countdown-overlay">
@@ -180,18 +303,28 @@ function App() {
         </div>
         <canvas ref={canvasRef} style={{ display: 'none' }}/>
 
+        {isPixelMode && (
+            <input 
+              type="color" 
+              value={drawColor} 
+              onChange={(e) => setDrawColor(e.target.value)} 
+              className="color-wheel-btn"
+              title="Choose Brush Color"
+            />
+          )}
+          
         <div className="controls-container">
           <img src={takePhotoButton} 
             alt="Take Photo" className="buttons" 
             onClick={(startCaptureSequence)} 
-            style={{ opacity: (isCapturing || photoGallery[3]) ? 0.5 : 1, cursor: (isCapturing || photoGallery[3]) ? 'default' : 'pointer', pointerEvents: (isCapturing || photoGallery[3]) ? 'none' : 'all'}}
+            style={{ opacity: (isCapturing || photoGallery[3]) ? 0.5 : 1, cursor: (isCapturing || photoGallery[3]) ? 'default' : 'pointer', pointerEvents: (isCapturing || photoGallery[3]) ? 'none' : 'all' }}
           />
-          <img src={modeButton} alt="Mode" className="buttons"/>
+          <img src={modeButton} alt="Mode" className="buttons" onClick={() => setIsPixelMode(!isPixelMode)}/>
           <img src={leaveButton} alt="Leave" className="buttons" onClick={leaveBooth} />
         </div>
 
         <div className="photo-strip-preview" onClick={() => setIsPreviewing(true)}>
-          <img src={photoStrip} className="strip-background"/>
+          <img src={allStrips[stripIndex]} className="strip-background"/>
           <div className="photo-slots-container">
             {photoGallery.map((photo, index) => (
               <div key={index} className="photo-slot">
@@ -202,9 +335,17 @@ function App() {
         </div>
         {isPreviewing && (
           <div className="modal-overlay" onClick={() => setIsPreviewing(false)}>
+            <img
+              src={arrow}
+              className="left-arrow-btn"
+              onClick={(e) => {
+                e.stopPropagation();
+                setStripIndex((prev) => (prev - 1 + allStrips.length) % allStrips.length);
+              }}
+              />
             
             <div className="enlarged-strip" onClick={(e) => e.stopPropagation()}>
-              <img src={photoStrip} className="strip-background" alt="Film Strip Frame" />
+              <img src={allStrips[stripIndex]} className="strip-background" alt="Film Strip Frame" />
               <div className="photo-slots-container">
                 {photoGallery.map((photo, index) => (
                   <div key={index} className="photo-slot">
@@ -222,6 +363,15 @@ function App() {
                 downloadPhotoStrip();
               }}
               />
+
+              <img
+              src={arrow}
+              className="right-arrow-btn"
+              onClick={(e) => {
+                e.stopPropagation();
+                setStripIndex((prev) => (prev + 1) % allStrips.length);
+              }}
+              />
           </div>
         )}
       </div>
@@ -230,13 +380,31 @@ function App() {
 
   //For outside the photobooth
   return (
-    <div className="landing-page-container">
-      <header>Kay's Birthday PhotoBooth!</header>
-      <div className={`photo-booth ${isOpening ? `opening-curtain` : `idle-mode`}`}
-        onClick={handleCoinInsert}
-        onAnimationEnd={handleAnimationFinish}
+    !inEnvelope ? (
+      <div className="landing-page-container">
+        <header>Kay's Birthday PhotoBooth!</header>
+        <div className={`photo-booth ${isOpening ? `opening-curtain` : `idle-mode`}`}
+          onClick={handleCoinInsert}
+          onAnimationEnd={handleAnimationFinish}
         ></div>
-    </div>
+        <div className={`envelope ${isEnvelopeOpened ? 'envelope-open' : 'envelope-closed'}`} onClick={handleEnvelopeClick}/>
+      </div>
+    ) : (
+      <div className="modal-overlay" onClick={() => setInEnvelope(false)}>
+        <div className="card-container" onClick={(e) => e.stopPropagation()}>
+          <img src={card} className="card" onClick={(e) => e.stopPropagation()}/>
+          <img src={tayNKay} className="tay-n-kay" onClick={(e) => e.stopPropagation()}></img>
+          <p className="card-text" onClick={(e) => e.stopPropagation()}>Happy Birthday Kaitlyn! I hope you like my app! I worked on this for a long time
+            and I wanted to make a specialized photobooth for you since I know how much you like photobooth pictures. You are finally 21 and we can go try all the cool
+            drinks together at theme parks! I'm so happy I've got to spend so much time with you and watch as you and our relationship grows. You are such an amazing person
+            and I'm so happy you tried my 4loko. You are one of the hardest working people I know and it amazes me how much dedication you can apply to anything. You always work
+            hard for all the things you get in life and you deserve it all. You're talented, smart, beautiful, compassionate, and most breathtaking person ever. I'm happy I am the
+            only person who gets to call you mine. I love you so much and hope you have a great birthday in Italy and we can make it up when you are also back home! Mwahhhhhhhhhhhhhhhhhh !!!!
+          </p>
+          <p className="card-text" style={{ top: '92%', left: '52%' }} onClick={(e) => e.stopPropagation()}>-Taylor</p>
+        </div>
+      </div>
+    )
   );
 }
 

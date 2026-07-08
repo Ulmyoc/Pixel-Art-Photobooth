@@ -133,6 +133,38 @@ header {
   z-index: 1;
 }
 
+.drawing-board {
+  position: absolute;
+  z-index: 1;
+
+  top: 10.93%;
+  left: 20.313%;
+
+  width: 59.376%;
+  height: 59.376%;
+  cursor: crosshair;
+  image-rendering: pixelated;
+  background-color: #6b6a6a;
+}
+
+.color-wheel-btn {
+  position: absolute;
+
+  top: 81%;
+  right: 25vw;
+
+  z-index: 10;
+  width: 150px;
+  height: 150px;
+
+
+  padding: 0;
+  border: 4px solid #000;
+  border-radius: 8px;
+
+  cursor: crosshair;
+}
+
 .controls-container {
   position: absolute;
   z-index: 10;
@@ -211,6 +243,7 @@ header {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  image-rendering: pixelated;
 }
 
 .countdown-overlay {
@@ -263,7 +296,8 @@ header {
   height: 102px;
   image-rendering: pixelated;
   cursor: pointer;
-  transition: transform 0.1s ease-in-out, filter 0.1s;
+  filter: brightness(2.1);
+  transition: transform 0.1s ease-in-out;
 }
 
 .download-btn-off {
@@ -272,13 +306,117 @@ header {
   width: 102px;
   height: 102px;
   image-rendering: pixelated;
-}
-
-.download-btn-on:hover {
-  transform: scale(1.1);
   filter: brightness(1.1);
 }
 
 .download-btn-on:active {
   transform: scale(0.95);
+}
+
+.right-arrow-btn {
+  position: absolute;
+  top: 45vh;
+  right: 41vw;
+  z-index: 10;
+  width: 44px;
+  height: 68px;
+
+  image-rendering: pixelated;
+  cursor: pointer;
+
+  transition: transform 0.1s ease-in-out, filter 0.1s;
+}
+
+.right-arrow-btn:hover {
+  transform: scale(1.1);
+  filter: brightness(1.2);
+}
+
+.right-arrow-btn:active {
+  transform: scale(0.9);
+}
+
+.left-arrow-btn {
+  position: absolute;
+  top: 45vh;
+  left: 34vw;
+  z-index: 10;
+  width: 44px;
+  height: 68px;
+  image-rendering: pixelated;
+  cursor: pointer;
+  transition: transform 0.1s ease-in-out, filter 0.1s;
+
+  transform: rotate(180deg);
+}
+
+.left-arrow-btn:hover {
+  transform: rotate(180deg) scale(1.1);
+  filter: brightness(1.2);
+}
+
+.left-arrow-btn:active {
+  transform: rotate(180deg) scale(0.9);
+}
+
+.envelope {
+  width: 128px;
+  height: 144px;
+  image-rendering: pixelated;
+  background-size: 256px 144px;
+  cursor: pointer;
+  transition: transform 0.1s;
+  background-repeat: no-repeat;
+  background-image: url(assets/envelope.png);
+}
+
+.envelope:hover {
+  transform: scale(1.05);
+}
+
+.envelope-closed {
+  background-position: 0px 0px;
+}
+
+.envelope-open {
+  background-position: -128px 0px;
+}
+
+.card-container {
+  position: relative;
+  width: 960px;
+  height: 640px;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.tay-n-kay {
+  width: 64px;
+  height: 64px;
+  top: 60%;
+  right: 63%;
+  image-rendering: pixelated;
+  position: absolute;
+  z-index: 10;
+}
+
+.card-text {
+  position: absolute;
+  z-index: 10;
+
+  bottom: 1%;
+  left: 52%;
+
+  width: 420px;
+
+  color: black;
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 21px;
 }
