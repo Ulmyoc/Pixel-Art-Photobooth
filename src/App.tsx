@@ -32,7 +32,7 @@ function App() {
   const [stripIndex, setStripIndex] = useState(0);
   const [isPixelMode, setIsPixelMode] = useState(false);
   const [isDrawing, setIsDrawing] = useState(false);
-  const [drawColor, setDrawColor] = useState('#000000');
+  const [drawColor, setDrawColor] = useState('#ffffff');
   const [inEnvelope, setInEnvelope] = useState(false);
   const [isEnvelopeOpened, setIsEnvelopeOpened] = useState(false);
 
@@ -64,7 +64,6 @@ function App() {
   };
 
   const drawingCanvasRef = useRef<HTMLCanvasElement>(null);
-  const pixelSize = 20;
 
   const drawPixel = (e: React.MouseEvent<HTMLCanvasElement>, overrideDrawingState = false) => {
     if (!isDrawing && !overrideDrawingState) return;
@@ -74,23 +73,23 @@ function App() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const x = e.nativeEvent.offsetX;
-    const y = e.nativeEvent.offsetY;
+    const rect = canvas.getBoundingClientRect();
+    
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
 
-    const snappedX = Math.floor(x / pixelSize) * pixelSize;
-    const snappedY = Math.floor(y / pixelSize) * pixelSize;
+    const x = (e.clientX - rect.left) * scaleX;
+    const y = (e.clientY - rect.top) * scaleY;
 
-    if (
-      snappedX < 0 || 
-      snappedX + pixelSize > canvas.width || 
-      snappedY < 0 || 
-      snappedY + pixelSize > canvas.height
-    ) {
+    const gridX = Math.floor(x);
+    const gridY = Math.floor(y);
+
+    if (gridX < 0 || gridX >= 16 || gridY < 0 || gridY >= 16) {
       return; 
     }
 
     ctx.fillStyle = drawColor;
-    ctx.fillRect(snappedX, snappedY, pixelSize, pixelSize);
+    ctx.fillRect(gridX, gridY, 1, 1);
   };
 
   useEffect(() => {
@@ -98,11 +97,11 @@ function App() {
       const cvs = drawingCanvasRef.current;
       const ctx = cvs.getContext('2d');
       
-      cvs.width = cvs.offsetWidth;
-      cvs.height = cvs.offsetHeight;
+      cvs.width = 16;
+      cvs.height = 16;
 
       if (ctx) {
-        ctx.fillStyle = '#6b6a6a';
+        ctx.fillStyle = '#000000';
         ctx.fillRect(0, 0, cvs.width, cvs.height);
       }
     }
@@ -119,20 +118,12 @@ function App() {
       const tempCtx = tempCanvas.getContext('2d');
       if (!tempCtx) return;
 
-      tempCanvas.width = 640;
-      tempCanvas.height = 480;
+      tempCanvas.width = 500;
+      tempCanvas.height = 425;
 
-      tempCtx.fillStyle = '#6b6a6a';
-      tempCtx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
+      tempCtx.imageSmoothingEnabled = false;
 
-      const scale = Math.min(tempCanvas.width / rawCanvas.width, tempCanvas.height / rawCanvas.height);
-      const drawW = rawCanvas.width * scale;
-      const drawH = rawCanvas.height * scale;
-      
-      const drawX = (tempCanvas.width - drawW) / 2;
-      const drawY = (tempCanvas.height - drawH) / 2;
-
-      tempCtx.drawImage(rawCanvas, drawX, drawY, drawW, drawH);
+      tempCtx.drawImage(rawCanvas, 0, 0, tempCanvas.width, tempCanvas.height);
 
       const photoData = tempCanvas.toDataURL('image/png');
       
