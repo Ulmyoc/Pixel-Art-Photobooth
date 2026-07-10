@@ -7,6 +7,7 @@ import modeButton from './assets/Mode-Button.png'
 import downloadButton from './assets/Download-Button.png'
 import tayNKay from './assets/tay-n-kay.png'
 import card from './assets/card.png'
+import cake from './assets/cake.png';
 import photoStrip1 from './assets/Photo-Strip1.png';
 import photoStrip2 from './assets/Photo-Strip2.png';
 import photoStrip3 from './assets/Photo-Strip3.png';
@@ -191,7 +192,7 @@ function App() {
     if (!ctx) return;
 
     const stripWidth = 600;
-    const stripHeight = 1800;
+    const stripHeight = 2050;
     canvas.width = stripWidth;
     canvas.height = stripHeight;
 
@@ -202,11 +203,11 @@ function App() {
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(frameImg, 0, 0, stripWidth, stripHeight);
 
-    const photoWidth = stripWidth * 0.834;
-    const photoHeight = stripHeight * 0.236;
-    const startX = stripWidth * 0.083;
-    const startY = stripHeight * 0.009;
-    const gap = stripHeight * 0.013;
+    const photoWidth = 500;
+    const photoHeight = 425;
+    const startX = 50;
+    const startY = 16;
+    const gap = 24;
 
     for (let i = 0; i < 4; i++) {
       if(photoGallery[i]) {
@@ -235,6 +236,33 @@ function App() {
         ctx.restore();
       }
     }
+
+    const cakeImg = new Image();
+    cakeImg.src = cake;
+    await new Promise((resolve) => { cakeImg.onload = resolve; });
+
+    const footerY = 1788; 
+    const footerHeight = 2050 - 1788;
+
+    const cakeSize = 90;
+    const textGap = 25;
+    
+    ctx.font = '80px "Pixelify Sans", sans-serif'; 
+    const textStr = "Kay's 21";
+    const textWidth = ctx.measureText(textStr).width;
+
+    const totalContentWidth = cakeSize + textGap + textWidth;
+    const contentX = (stripWidth - totalContentWidth) / 2; 
+    const contentY = footerY + (footerHeight - cakeSize) / 2;
+
+    ctx.drawImage(cakeImg, contentX, contentY, cakeSize, cakeSize);
+
+    ctx.fillStyle = 'black';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    
+    ctx.fillText(textStr, contentX + cakeSize + gap, contentY + (cakeSize / 2) + 5);
+
     const finalImage = canvas.toDataURL('image/png');
     const link = document.createElement('a');
     link.href = finalImage;
@@ -323,6 +351,10 @@ function App() {
               </div>
             ))}
           </div>
+          <div className="strip-footer">
+            <img src={cake} className="footer-cake" alt="Cake" />
+            <span>Kay's 21</span>
+          </div>
         </div>
         {isPreviewing && (
           <div className="modal-overlay" onClick={() => setIsPreviewing(false)}>
@@ -343,6 +375,11 @@ function App() {
                     {photo && <img src={photo} alt={`Snap ${index + 1}`} />}
                   </div>
                 ))}
+              </div>
+
+              <div className="strip-footer">
+                <img src={cake} className="footer-cake" alt="Cake" />
+                <span>Kay's 21</span>
               </div>
             </div>
             
