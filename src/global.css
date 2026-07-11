@@ -451,3 +451,7 @@ header {
   font-size: 3.5vh;
   gap: 15px;
 }
+
+.card-photo {
+  width: 10%;
+}

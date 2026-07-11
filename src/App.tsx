@@ -7,6 +7,7 @@ import modeButton from './assets/Mode-Button.png'
 import downloadButton from './assets/Download-Button.png'
 import tayNKay from './assets/tay-n-kay.png'
 import card from './assets/card.png'
+import cardPhoto from './assets/card-photostrip.png'
 import cake from './assets/cake.png';
 import photoStrip1 from './assets/Photo-Strip1.png';
 import photoStrip2 from './assets/Photo-Strip2.png';
@@ -431,6 +432,7 @@ function App() {
           </p>
           <p className="card-text" style={{ top: '92%', left: '52%' }} onClick={(e) => e.stopPropagation()}>-Taylor</p>
         </div>
+        <img src={cardPhoto} className="card-photo" onClick={(e) => e.stopPropagation()}/>
       </div>
     )
   );
