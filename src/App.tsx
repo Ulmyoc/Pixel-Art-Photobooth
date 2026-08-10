@@ -17,9 +17,12 @@ import photoStrip5 from './assets/Photo-Strip5.png';
 import photoStrip6 from './assets/Photo-Strip6.png';
 import photoStrip7 from './assets/Photo-Strip7.png';
 import photoStrip8 from './assets/Photo-Strip8.png';
+import photoStrip9 from './assets/Photo-Strip9.png';
+import photoStrip10 from './assets/Photo-Strip10.png';
 const allStrips = [
   photoStrip1, photoStrip2, photoStrip3, photoStrip4, 
-  photoStrip5, photoStrip6, photoStrip7, photoStrip8
+  photoStrip5, photoStrip6, photoStrip7, photoStrip8,
+  photoStrip9, photoStrip10
 ];
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
