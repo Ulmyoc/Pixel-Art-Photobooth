@@ -5,9 +5,6 @@ import takePhotoButton from './assets/Take-Photo-Button.png'
 import leaveButton from './assets/Leave-Button.png'
 import modeButton from './assets/Mode-Button.png'
 import downloadButton from './assets/Download-Button.png'
-import tayNKay from './assets/tay-n-kay.png'
-import card from './assets/card.png'
-import cardPhoto from './assets/card-photostrip.png'
 import cake from './assets/cake.png';
 import photoStrip1 from './assets/Photo-Strip1.png';
 import photoStrip2 from './assets/Photo-Strip2.png';
@@ -38,8 +35,6 @@ function App() {
   const [isPixelMode, setIsPixelMode] = useState(false);
   const [isDrawing, setIsDrawing] = useState(false);
   const [drawColor, setDrawColor] = useState('#ffffff');
-  const [inEnvelope, setInEnvelope] = useState(false);
-  const [isEnvelopeOpened, setIsEnvelopeOpened] = useState(false);
 
   const leaveBooth = () => {
     setIsOpening(false);
@@ -47,7 +42,6 @@ function App() {
     setPhotoGallery([null, null, null, null]);
     setStripIndex(0);
     setIsPixelMode(false);
-    setIsEnvelopeOpened(false);
   };
 
   const handleCoinInsert = () => {
@@ -58,14 +52,6 @@ function App() {
     if (isOpening) {
       setIsInside(true);
     }
-  };
-
-  const handleEnvelopeClick = () => {
-    setIsEnvelopeOpened(true);
-
-    setTimeout(() => {
-      setInEnvelope(true);
-    }, 300); 
   };
 
   const drawingCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -412,32 +398,13 @@ function App() {
 
   //For outside the photobooth
   return (
-    !inEnvelope ? (
       <div className="landing-page-container">
         <header>Kay's Birthday PhotoBooth!</header>
         <div className={`photo-booth ${isOpening ? `opening-curtain` : `idle-mode`}`}
           onClick={handleCoinInsert}
           onAnimationEnd={handleAnimationFinish}
         ></div>
-        <div className={`envelope ${isEnvelopeOpened ? 'envelope-open' : 'envelope-closed'}`} onClick={handleEnvelopeClick}/>
       </div>
-    ) : (
-      <div className="modal-overlay" onClick={() => setInEnvelope(false)}>
-        <div className="card-container" onClick={(e) => e.stopPropagation()}>
-          <img src={card} className="card" onClick={(e) => e.stopPropagation()}/>
-          <img src={tayNKay} className="tay-n-kay" onClick={(e) => e.stopPropagation()}></img>
-          <p className="card-text" onClick={(e) => e.stopPropagation()}>Happy Birthday Kaitlyn! I hope you like my app! I worked on this for a long time
-            and I wanted to make a specialized photobooth for you since I know how much you like photobooth pictures. You are finally 21 and we can go try all the cool
-            drinks together at theme parks! I'm so happy I've got to spend so much time with you and watch as you and our relationship grows. You are such an amazing person
-            and I'm so happy you tried my 4loko. You are one of the hardest working people I know and it amazes me how much dedication you can apply to anything. You always work
-            hard for all the things you get in life and you deserve it all. You're talented, smart, beautiful, compassionate, and most breathtaking person ever. I'm happy I am the
-            only person who gets to call you mine. I love you so much and hope you have a great birthday in Italy and we can make it up when you are also back home! Mwahhhhhhhhhhhhhhhhhh !!!!
-          </p>
-          <p className="card-text" style={{ top: '92%', left: '52%' }} onClick={(e) => e.stopPropagation()}>-Taylor</p>
-        </div>
-        <img src={cardPhoto} className="card-photo" onClick={(e) => e.stopPropagation()}/>
-      </div>
-    )
   );
 }
 
